@@ -109,10 +109,7 @@ button {
   display: flex;
   align-items: center;
   padding: 80px 10%;
-  background:
-    radial-gradient(circle at 85% 20%, rgba(255, 214, 241, 0.8), transparent 32%),
-    radial-gradient(circle at 15% 90%, rgba(217, 230, 205, 0.8), transparent 35%),
-    var(--white);
+  background:#ffebc0;
 }
 
 .hero-content {
@@ -651,5 +648,30 @@ button {
     font-size: 0.82rem;
     padding: 8px 10px;
   }
+
+  
+.team-photo-container {
+    display: flex;
+    justify-content: center;
+    margin: 25px auto;
+    width: 100%;
+}
+
+.team-photo {
+    width: 100%;
+    max-width: 750px;
+    height: auto;
+    object-fit: cover;
+    border-radius: 16px;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.12);
+}
+
+.about-content .about-card {
+    max-width: 850px;
+    margin: 25px auto;
+    text-align: center;
+    line-height: 1.8;
+}
+
 }
 
