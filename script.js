@@ -1,37 +1,32 @@
 
-// HEALTH OVER HAZARD
-// Website Navigation
-
 function showPage(pageId) {
+  // Hide all pages
+  document.querySelectorAll(".page").forEach(function(page) {
+    page.classList.remove("active-page");
+  });
 
-    // Hide all pages
-    const pages = document.querySelectorAll(".page");
+  // Show the selected page
+  const selectedPage = document.getElementById(pageId);
+  if (selectedPage) {
+    selectedPage.classList.add("active-page");
+  }
 
-    pages.forEach(page => {
-        page.classList.remove("active-page");
-    });
-
-    // Show the selected page
-    const selectedPage = document.getElementById(pageId);
-
-    if (selectedPage) {
-        selectedPage.classList.add("active-page");
+  // Update the active navigation button
+  document.querySelectorAll(".nav-link").forEach(function(button) {
+    button.classList.remove("active");
+    if (button.dataset.page === pageId) {
+      button.classList.add("active");
     }
+  });
 
-    // Update navigation buttons
-    const buttons = document.querySelectorAll(".nav-link");
-
-    buttons.forEach(button => {
-        button.classList.remove("active");
-
-        if (button.dataset.page === pageId) {
-            button.classList.add("active");
-        }
-    });
-
-    // Return to the top of the page
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
+
+// Make flip cards work when tapped or clicked, including on touchscreens
+document.querySelectorAll(".flip-card").forEach(function(card) {
+  card.addEventListener("click", function() {
+    const isFlipped = card.classList.toggle("flipped");
+    card.setAttribute("aria-pressed", String(isFlipped));
+  });
+});
+
